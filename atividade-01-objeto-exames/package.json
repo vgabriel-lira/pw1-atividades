@@ -1,0 +1,15 @@
+{
+  "name": "pw1-atividade-01-objeto-exames",
+  "version": "1.0.0",
+  "description": "Atividade 01 de PW1: classes Answer, Weight e Exam para correção de provas",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

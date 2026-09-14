@@ -1,0 +1,4 @@
+# Saída da compilação TypeScript (o código-fonte é .ts, executado via tsx)
+dist/
+*.js
+*.js.map

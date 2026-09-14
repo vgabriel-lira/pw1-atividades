@@ -1,3 +1,16 @@
+# Dependências
 node_modules/
+
+# Build
 dist/
-*.js
+
+# Ambiente
+.env
+.env.*
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
