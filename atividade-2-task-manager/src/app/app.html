@@ -1,0 +1,57 @@
+<div class="min-h-screen bg-slate-50 p-4 sm:p-6">
+  <div class="mx-auto max-w-6xl">
+    <header class="mb-6 flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-800">Gerenciador de Tarefas - Estudos</h1>
+        <p class="mt-1 text-slate-600">
+          Adicione novas tarefas pelo botão <span class="font-semibold">+</span>.
+        </p>
+      </div>
+      <button
+        type="button"
+        aria-label="Adicionar tarefa"
+        class="h-10 w-10 rounded-full bg-indigo-600 text-2xl text-white hover:bg-indigo-700"
+        (click)="formOpen.set(true)"
+      >
+        +
+      </button>
+    </header>
+
+    <main class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <section>
+        <h2 class="mb-2 font-semibold">Para fazer</h2>
+        <div class="min-h-[200px] space-y-3 rounded bg-white p-3 shadow-sm" data-status="todo">
+          @for (task of todoTasks(); track task.id) {
+            <app-task-card [task]="task" (removed)="removeTask($event)" />
+          }
+        </div>
+      </section>
+
+      <section>
+        <h2 class="mb-2 font-semibold">Em andamento</h2>
+        <div class="min-h-[200px] space-y-3 rounded bg-white p-3 shadow-sm" data-status="doing">
+          @for (task of doingTasks(); track task.id) {
+            <app-task-card [task]="task" (removed)="removeTask($event)" />
+          }
+        </div>
+      </section>
+
+      <section>
+        <h2 class="mb-2 font-semibold">Concluídas</h2>
+        <div class="min-h-[200px] space-y-3 rounded bg-white p-3 shadow-sm" data-status="done">
+          @for (task of doneTasks(); track task.id) {
+            <app-task-card [task]="task" (removed)="removeTask($event)" />
+          }
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-6 text-sm text-slate-500">
+      Dados mantidos apenas em memória (sem localStorage).
+    </footer>
+  </div>
+</div>
+
+@if (formOpen()) {
+  <app-task-form (created)="addTask($event)" (closed)="closeForm()" />
+}

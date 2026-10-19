@@ -25,15 +25,12 @@
     </button>
   </div>
 
-  <form
-    [formGroup]="form"
-    (ngSubmit)="submit()"
-    class="grid grid-cols-1 items-end gap-3 md:grid-cols-3"
-  >
+  <form (ngSubmit)="save()" class="grid grid-cols-1 items-end gap-3 md:grid-cols-3">
     <label class="text-sm text-slate-700">
       Título
       <input
-        formControlName="title"
+        name="title"
+        [(ngModel)]="task.title"
         required
         autofocus
         class="mt-1 w-full rounded border border-slate-300 p-2"
@@ -43,8 +40,9 @@
     <label class="text-sm text-slate-700">
       Data término
       <input
-        formControlName="due"
+        name="due"
         type="date"
+        [(ngModel)]="task.due"
         required
         class="mt-1 w-full rounded border border-slate-300 p-2"
       />
@@ -52,7 +50,7 @@
 
     <label class="text-sm text-slate-700">
       Nível
-      <select formControlName="level" class="mt-1 w-full rounded border border-slate-300 p-2">
+      <select name="level" [(ngModel)]="task.level" class="mt-1 w-full rounded border border-slate-300 p-2">
         <option value="low">Baixo</option>
         <option value="medium">Médio</option>
         <option value="high">Alto</option>
@@ -62,7 +60,8 @@
     <label class="text-sm text-slate-700 md:col-span-3">
       Descrição (breve)
       <textarea
-        formControlName="desc"
+        name="desc"
+        [(ngModel)]="task.desc"
         rows="2"
         class="mt-1 w-full rounded border border-slate-300 p-2"
       ></textarea>
@@ -71,7 +70,7 @@
     <div class="text-right md:col-span-3">
       <button
         type="submit"
-        [disabled]="form.invalid"
+        [disabled]="!task.title || !task.due"
         class="rounded bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-indigo-300"
       >
         Salvar tarefa
